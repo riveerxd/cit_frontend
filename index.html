@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zprávy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .article-headline {
+            color: #2d3748;
+            font-size: 1.8em;
+            font-weight: 700;
+            line-height: 1.3;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .meta-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .category-badge {
+            background: #667eea;
+            color: white;
+        }
+
+        .stats-badge {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .date-badge {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .article-content {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .article-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .article-link:hover {
+            background: #5568d3;
+        }
+
+        .article-id {
+            font-size: 0.8em;
+            color: #a0aec0;
+            font-family: 'Courier New', monospace;
+            margin-top: 15px;
+        }
+
+        .no-articles {
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .article-headline {
+                font-size: 1.4em;
+            }
+
+            .article-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📰 </h1>
+        <div id="articles-container"></div>
+    </div>
+
+    <script>
+        // Your JSON data goes here - paste your JSON array below
+        const articlesData = [
+        {
+    "id": "383146fa-9986-4466-9955-fa02eb2eb51d",
+    "headline": "O rozpočet na dopravu se nebojím, výstavba bude pokračovat, řekl Stanjura",
+    "category": "zpravy",
+    "num_posts": 9,
+    "num_imgs": 29,
+    "content": "Vláda v případě potřeby posílí rozpočet pro dopravu. Ministr Zbyněk Stanjura (ODS) čeká, kolik peněz bude z evropských fondů. Řekl to v diskuzním pořadu Partie na CNN Prima NEWS. Výstavba infrastruktury podle něj bude pokračovat. Podle exministryně financí Aleny Schillerové nelze se současným návrhem rozpočtu pracovat.Návrh státního rozpočtu pro příští rok počítá se schodkem 286 miliard korun. Kritizuje jej opozice, ale také někteří ministři. Jedním z nich je ministr dopravy Martin Kupka (ODS). Jeho resort by podle návrhu měl v příštím roce hospodařit s výdaji přes 106,6 miliard korun, tedy meziročně o zhruba 33 miliard méně. Podle Kupky by tak ministerstvu chybělo 60 miliard korun. Rozpočet se ale podle Stanjury stihne dodělat tak, aby se spory urovnaly. „Návrh je skutečně pracovní materiál a já se vůbec neobávám o to, jak dopadne rozpočet ministerstva dopravy. Dopravní projekty budou určitě pokračovat,“ okomentoval. Kupka a jeho tým je podle Stanjury velmi úspěšný a dodal, že debaty dále běží. „Znovu prověřujeme všechny projekty, které by mohly být podpořené z evropských peněz. Ukazuje se, že ta částka by mohla být o něco vyšší,“ uvedl ministr. Stanjura poukázal na fakt, že schvalování rozpočtu připadne po volbách na novou Sněmovnu. „Logicky se nejdříve musí ustavit nová Sněmovna, pak se musí začít od nuly,“ řekl. Podle šéfky poslaneckého klubu hnutí ANO a bývalé ministryně financí Aleny Schillerové mělo ministerstvo předložit návrh rozpočtu do konce srpna, ten současný podle ní neobsahuje všechny potřebné přílohy. „Pan ministr hovoří o tom, že je to proinvestiční rozpočet, ale vy se v tom rozpočtu nedoberete, kde ty investice jsou,“ tvrdí Schillerová. „Bude zase nějaká mimorozpočtová půjčka?“ dodala. Podle Schillerové s návrhem rozpočtu nelze hospodařit. Pokud hnutí ANO po sněmovních volbách sestaví vládu, vrátí jej k přepracování. „Pak záleží, kdy vznikne vláda. Je možné, že tu bude i krátkodobé provizorium, byť já toho nejsem příznivce,“ připustila. Rozpočtové provizorium pravděpodobně bude na začátku příštího roku také podle Stanjury. Pokládá to ale za technickou záležitost, jako důležitější vnímá schodek.",
+    "createdDate": "2025-09-07T11:50:00+02:00",
+    "nextLinks": [
+      "https://www.idnes.cz/zpravy/zahranicni/vojenska-prehlidka-cina-si-tin-pching-kim-cong-un-vladimir-putin-robert-fico.A250903_042130_zahranicni_iluj",
+      "https://www.idnes.cz/zpravy/zahranicni/portugalsko-lisabon-lanovka-nehoda-turiste-zraneni.A250903_195409_zahranicni_dtt",
+      "https://www.idnes.cz/volby/andrej-babis-hnuti-ano-kampan-dobra.A250901_173834_ostrava-zpravy_hovo",
+      "https://www.idnes.cz/zpravy/zahranicni/lisabon-lanovka-gloria-nehoda-udrzba.A250904_101823_zahranicni_jhr",
+      "https://www.idnes.cz/praha/zpravy/pad-letadlo-letnany-dva-mrtvi-policie.A250907_141908_praha-zpravy_mav",
+      "https://www.idnes.cz/volby/emisni-povolenky-ets-2-anketa-volby-politici.A250906_869204_domaci_hovo",
+      "https://www.idnes.cz/zpravy/domaci/videa-tydne-tragedie-v-lisabonu-zbity-babis-a-rvacka-o-zmrzlinu.A250907_150756_domaci_vrja",
+      "https://www.idnes.cz/ceske-budejovice/zpravy/tabor-zeleznice-nehoda-koridor.A250907_132318_budejovice-zpravy_tbr",
+      "https://www.idnes.cz/liberec/zpravy/vselibice-recese-triatlon-zavod-pivo.A250907_125208_liberec-zpravy_mav",
+      "https://www.idnes.cz/plzen/zpravy/vybuch-gril-susice-zabava-popaleniny-nemocnice-pacienti.A250907_135100_plzen-zpravy_mav",
+      "https://www.idnes.cz/praha/zpravy/formule-dalnice-d4-policie.A250907_093448_praha-zpravy_mav",
+      "https://www.idnes.cz/zpravy/domaci/dalnice-150-km-h-mechanicke-digitalni-znaceni-naklady.A250902_183516_domaci_vals",
+      "https://www.idnes.cz/volby/volby-snemovna-predvolebni-pruzkum-stem-ano-spolu-motoriste.A250907_105432_volby_hovo",
+      "https://www.idnes.cz/zpravy/domaci/stanjura-schillerova-debata-rozpocet-doprava-finance-evropske-fondy.A250907_112430_domaci_hovo",
+      "https://www.idnes.cz/zpravy/zahranicni/japonsko-premier-rezignace.A250907_112738_zahranicni_tbr",
+      "https://www.idnes.cz/zpravy/zahranicni/papez-lev-influencer-vatikan-svetec.A250907_105410_zahranicni_fred"
+    ],
+    "url": "https://www.idnes.cz/zpravy/domaci/stanjura-schillerova-debata-rozpocet-doprava-finance-evropske-fondy.A250907_112430_domaci_hovo"
+  },
+  {
+    "id": "3b77ab53-2d2e-48f9-b9d3-d29942b322e2",
+    "headline": "Aplikace určují špatně. Čechratice klame tělem, na sírovci si pochutnáte, říká mykolog",
+    "category": "zlin",
+    "num_posts": 0,
+    "num_imgs": 29,
+    "content": "S končícím létem stále více lidí míří do lesů sbírat houby. Zvláště po vydatnějších a delších deštích. Vlhko totiž houbám svědčí. Stinnou stránkou tohoto fenoménu je fakt, že urgentní příjmy nemocnic hlásí nárůst případů otrav houbami. Zlínský mykolog Petr Švehlák v rozhovoru pro iDNES.cz mimo jiné radí, jak se nepříjemné zkušenosti vyhnout.V posledních prázdninových týdnech došlo ve Zlínském kraji hned k několika otravám. Ne vždy však za nimi stojí jedovaté druhy hub. „Nejenom jedovaté, ale také staré a zapařené houby jsou nebezpečné a mohou způsobit otravu,“ varuje zlínský mykolog Petr Švehlák. S dalšími milovníky hub Švehlák založil spolek Zlínské podhoubí. Pořádají přednášky i komentované vycházky do lesů. Dokonce pracují na scénáři naučného seriálu, který by měl ukázat, proč jsou houby užitečné, jaké sbírat a nesbírat a také představit, co je možné najít ve zlínských lesích. Připojte se ještě dnes a získejte:",
+    "createdDate": "2025-09-07T15:00:00+02:00",
+    "nextLinks": [
+      "https://www.idnes.cz/fotbal/prvni-liga/chance-liga-7-kolo-sparta-zlin-online-zpravodajstvi.A250829_154320_fotbal_tals",
+      "https://www.idnes.cz/hokej/hokejova-1-liga/berani-zlin-hrozba-vylouceni-z-prvni-ligy.A250831_203553_hok_1liga_rmp",
+      "https://www.idnes.cz/zlin/zpravy/malenovice-riviera-prestavba-koupaliste-zaloba-jiri-korec.A250825_867467_zlin-zpravy_epfoj",
+      "https://www.idnes.cz/hokej/extraliga/zlin-korec-loukota-extraliga-primator-prvni-liga-vylouceni.A250902_123113_hokej_huda",
+      "https://www.idnes.cz/fotbal/prvni-liga/albion-rrahmani-sparta-zlin-7-kolo-chance-liga.A250831_225715_fotbal_min",
+      "https://www.idnes.cz/zlin/zpravy/houby-houbareni-mykologie-otrava-mykolog-rozhovor-svehlak.A250903_868717_zlin-zpravy_stoj",
+      "https://www.idnes.cz/zlin/zpravy/svaty-pluk-uherske-hradiste-sbor-gajdosik.A250905_104925_zlin-zpravy_jfuk",
+      "https://www.idnes.cz/zlin/zpravy/martinice-d49-dalnice-rsd-cerven-2026-predpoklad-otevreni.A250904_868849_zlin-zpravy_jfuk",
+      "https://www.idnes.cz/sport/ostatni/nikola-sekulic-zlin-rozhovor-trener-extraliga.A250905_869075_sporty_ten",
+      "https://www.idnes.cz/fotbal/zahranici/lukas-ambros-rozhovor-gornik-jedenadvacitka.A250905_869076_fot_zahranici_ten",
+      "https://www.idnes.cz/zlin/zpravy/rulik-zlomocny-kluci-svaty-hostyn-zachranka-intoxikace-tabor.A250905_094751_zlin-zpravy_jfuk",
+      "https://www.idnes.cz/zlin/zpravy/zoo-zlin-snizeni-vstupne-sto-korun-patek-navstevnici.A250904_141419_zlin-zpravy_jfuk",
+      "https://www.idnes.cz/zlin/zpravy/palincakova-chronicke-rany-agel-valasske-mezirici.A250903_868715_zlin-zpravy_stoj",
+      "https://www.idnes.cz/fotbal/prvni-liga/tom-sloncik-rozhovor.A250904_868853_fotbal_ten",
+      "https://www.idnes.cz/zlin/zpravy/zemedelci-sklizen-zlinsky-kraj-uroda-jecmen.A250903_868714_zlin-zpravy_stoj",
+      "https://www.idnes.cz/zlin/zpravy/endoskopie-krajska-nemocnice-tomase-bati-zlin-vysetreni-interna.A250903_125753_zlin-zpravy_stoj",
+      "https://www.idnes.cz/zlin/zpravy/kojeni-zlinsky-kraj-umela-vyziva-porodnice.A250828_867900_zlin-zpravy_jfuk"
+    ],
+    "url": "https://www.idnes.cz/zlin/zpravy/houby-houbareni-mykologie-otrava-mykolog-rozhovor-svehlak.A250903_868717_zlin-zpravy_stoj?zdroj=sph_hp"
+  },
+  {
+    "id": "d70c086c-b950-43b9-b0a9-875ca832123c",
+    "headline": "Klekánice už straší Rusy na Donbasu. Ukrajinští vojáci dostali český bomber",
+    "category": "zpravy",
+    "num_posts": 54,
+    "num_imgs": 31,
+    "content": "Může sloužit jako lehký bombardér, pro zásobování vojáků v zákopech, ale také jako retranslátor signálu pro malé kamikaze drony. Ukrajinští vojáci v Doněcké oblasti převzali českou multikoptéru s hororovým názvem Klekánice.Z prašné cesty se odlepí velikánský dron a bleskovou rychlostí odlétne nad zákopy vinoucí se na horizontu. Chvíli se pohupuje ve vzduchu a pak její operátor zavelí: Shoz! Z podbřišku létající potvory se odloupne drobná tečka a letí k zemi. Ze zákopu vyšlehne záblesk, vyvalí se černý kouř a vzápětí se přes slunečnicová převalí ohlušující rána. Kluci z dronové jednotky Střiž spadající pod 10. horskou útočnou brigádu Edelvejs se spokojeně usmívají. Jsou vůbec prvními ukrajinskými vojáky, kteří dostali a otestovali bombardovací dron Klekánice. Poslední model z dílny projektuČeská Aerorozvědkadovezla do Doněcké oblasti dobrovolnice Lesja Kopčuk zeSpark Spolku. „První dojem je velmi dobrý. Ovládání je jednoduché, není tam nic zbytečného. Vzal jsem ovladač a hned jsem letěl. Ve vzduchu se chová dobře, video i řízení je stabilní. Všechno ostatní se doladí až ho otestujeme v boji,“ shrnuje první dojmy sedmadvacetiletý dronař Vasyl, který Klekánici ve zvlněné stepi Donbasu otestoval. Pochází z města Kolomyja ležícím na opačné straně Ukrajiny ve stínu Karpat. Na povolávací rozkaz nečekal, do armády narukoval dobrovolně v den svých pětadvacátých narozenin. V dronové jednotce brigády pocházející z jeho Ivanofrankivské oblasti se postupně vypracoval na specialistu přes takzvané bombery. Tak se v hantýrce války na Ukrajině říká velkým multikoptérám, které mohou sloužit jako pro shoz bomb na nepřítele, tak pro zásobování vlastních jednotek, ale i jako retranslátor signálu pro menší FPV drony. Rusové bomberům někdy říkají Baba Jaga, protože létají především v noci - stejně jako hrůzná stařena, která v hmoždíři křižuje oblohu nad matičkou Rusí a žere děti. Další rozdíl oproti malým kamikaze dronům spočívá v tom, že „bombery“ se dají použít vícekrát. „Je to efektivní i z finančního hlediska. Jeden bomber může vyplnit mnoho misí. Můžete ho používat pravidelně nasazovat a nepřítele neustále držet ve stresu. Navíc mají digitální přenos videa. Analog může nepřítel zachytit, ale digitální ne, takže je to bezpečnější pro operátory a navíc máme lepší obraz,“ vysvětluje Vasyl. Práce má dost a dost, v poslední době se situace na bojišti komplikuje. Rusové uzavírají obklíčení Pokrovsku, nedávno zaskočili ukrajinskou obranu u Dobropillji, vstoupili do centra Kupjansku a jejich FPV drony dokonce v pátek zničili deset vozidel na silnici spojující Izjum a Slavjansk. Ohrožují tak i cestu, která byla dosud považována za bezpečnou. „Intenzita bojů narůstá. V létě je to tak vždycky. Nepřítel se snaží postoupit a získat další území než přijdou podzimní deště. Má hodně zdrojů – drony, dělostřelectvo, letectvo, řízené bomby. Lidi nešetří. Neustále hledá naše slabiny, místo, kde prorazit. A občas se mu to podaří,“ líčí Vasyl poměr sil na bojišti. Český dron pojmenovaný po démonické ženštině odnášející na sklonku děti by měl pomoci, aby se ruská přesila aspoň trochu vyrovnala.",
+    "createdDate": "2025-09-07T10:00:00+02:00",
+    "nextLinks": [
+      "https://www.idnes.cz/zpravy/zahranicni/vojenska-prehlidka-cina-si-tin-pching-kim-cong-un-vladimir-putin-robert-fico.A250903_042130_zahranicni_iluj",
+      "https://www.idnes.cz/zpravy/zahranicni/portugalsko-lisabon-lanovka-nehoda-turiste-zraneni.A250903_195409_zahranicni_dtt",
+      "https://www.idnes.cz/volby/andrej-babis-hnuti-ano-kampan-dobra.A250901_173834_ostrava-zpravy_hovo",
+      "https://www.idnes.cz/zpravy/zahranicni/lisabon-lanovka-gloria-nehoda-udrzba.A250904_101823_zahranicni_jhr",
+      "https://www.idnes.cz/praha/zpravy/pad-letadlo-letnany-dva-mrtvi-policie.A250907_141908_praha-zpravy_mav",
+      "https://www.idnes.cz/volby/emisni-povolenky-ets-2-anketa-volby-politici.A250906_869204_domaci_hovo",
+      "https://www.idnes.cz/zpravy/domaci/videa-tydne-tragedie-v-lisabonu-zbity-babis-a-rvacka-o-zmrzlinu.A250907_150756_domaci_vrja",
+      "https://www.idnes.cz/ceske-budejovice/zpravy/tabor-zeleznice-nehoda-koridor.A250907_132318_budejovice-zpravy_tbr",
+      "https://www.idnes.cz/liberec/zpravy/vselibice-recese-triatlon-zavod-pivo.A250907_125208_liberec-zpravy_mav",
+      "https://www.idnes.cz/plzen/zpravy/vybuch-gril-susice-zabava-popaleniny-nemocnice-pacienti.A250907_135100_plzen-zpravy_mav",
+      "https://www.idnes.cz/praha/zpravy/formule-dalnice-d4-policie.A250907_093448_praha-zpravy_mav",
+      "https://www.idnes.cz/zpravy/domaci/dalnice-150-km-h-mechanicke-digitalni-znaceni-naklady.A250902_183516_domaci_vals",
+      "https://www.idnes.cz/volby/volby-snemovna-predvolebni-pruzkum-stem-ano-spolu-motoriste.A250907_105432_volby_hovo",
+      "https://www.idnes.cz/zpravy/domaci/stanjura-schillerova-debata-rozpocet-doprava-finance-evropske-fondy.A250907_112430_domaci_hovo",
+      "https://www.idnes.cz/zpravy/zahranicni/japonsko-premier-rezignace.A250907_112738_zahranicni_tbr",
+      "https://www.idnes.cz/zpravy/zahranicni/papez-lev-influencer-vatikan-svetec.A250907_105410_zahranicni_fred"
+    ],
+    "url": "https://www.idnes.cz/zpravy/zahranicni/klekanice-dron-bomber-ukrajina-donbas.A250906_201523_zahranicni_aha"
+  },
+  {
+    "id": "43bd1fff-bbf8-467f-8d80-72c8e8660ba7",
+    "headline": "Borečci, čisté dívky, skejťáci. Nahlédněte do encyklopedie dnešních teenagerů",
+    "category": "onadnes",
+    "num_posts": 4,
+    "num_imgs": 25,
+    "content": "Jó, to byly časy, kdy jsme byly romantické folkařky, brácha byl pankáč a anarchista a spolu jsme se posmívali umaštěným metalistům! Dnešní doba je jinde a my dospělí se často těžko orientujeme ve stylech, ve kterých se našly naše děti. Pojďme se na ně trochu líp podívat.Začněme něčím uklidňujícím – skateboarding je styl, který je tu už pěkných pár desítek let a jistě ho taky znáte. A přitom je stejně cool i u dnešních teenagerů. Vypadá dost podobně! Volné kalhoty, velké tenisky, pytlovitá trika s nápisy, rozcuchané delší vlasy – a to všechno se spoustou barev a rozesmátým obličejem. Skejťáci byli už za našich mladých let vyznavači svobody a pohody, hlavně žádný stres. Ti dnešní by k tomu řekli: „Chill, bro.“ A že je to styl vhodný i pro holky, o tom není vůbec sporu. Mrkněte se třeba na skvělýklipDark Necessities od Red Hot Chili Peppers.",
+    "createdDate": "2025-09-07T00:00:00+02:00",
+    "nextLinks": [
+      "https://www.idnes.cz/onadnes/zdravi/rakovina-kuze-melanom-bazaliom-spinaliom.A220405_131854_zdravi_pet",
+      "https://www.idnes.cz/onadnes/vztahy/apiterapie-apidomek-vcely-ul-lecba-klid.A250822_135844_ona-vztahy_bury",
+      "https://www.idnes.cz/jenprozeny/volny-cas/co-vsechno-umi-mata-bylinky-tipy-kosmetika.A250826_204938_jpz-volny-cas_abr",
+      "https://www.idnes.cz/jenproholky/sex-vztahy/nastrahy-internetove-seznamky-laska-seznameni.A250827_070505_jph-sex-vztahy_abr",
+      "https://www.idnes.cz/onadnes/vztahy/uplnek-v-rybach-2025-zatmeni-mesice.A250902_103630_ona-vztahy_vanky",
+      "https://www.idnes.cz/onadnes/zdravi/cukrovka-lecba-nasledky-nemoci.A250902_151555_zdravi_pet",
+      "https://www.idnes.cz/onadnes/vztahy/encyklopedie-teenageru-trendy-tiktok-instagram-manosfera.A250903_123822_ona-vztahy_job",
+      "https://www.idnes.cz/onadnes/zdravi/jan-pivonka-potravina-instantni-jidlo-kvalita-strava-vscht.A250829_868018_zdravi_krd",
+      "https://www.idnes.cz/onadnes/vztahy/liza-minnelli-muzikal-kabaret-zpev-divadlo-osobni-zivot.A250714_133447_ona-vztahy_bury",
+      "https://www.idnes.cz/onadnes/moda/bizarni-pribeh-extrem-policie-neskutecne-muz-pod-posteli-hotel.A250821_114058_modni-trendy_bib"
+    ],
+    "url": "https://www.idnes.cz/onadnes/vztahy/encyklopedie-teenageru-trendy-tiktok-instagram-manosfera.A250903_123822_ona-vztahy_job"
+  },
+  {
+    "id": "c1561652-e1b1-4cb9-baae-777609f81aae",
+    "headline": "Nová rychlost, staré značky. Na úseku se stopadesátkou nebude digitální značení",
+    "category": "zpravy",
+    "num_posts": 10,
+    "num_imgs": 30,
+    "content": "Na dálnici D3 mezi Táborem a Českými Budějovicemi zvedli silničáři jako na prvním místě v republice nejvyšší povolenou rychlost na 150 kilometrů v hodině. Pořídili kvůli tomu nové dopravní značky, které ale nejsou digitální, jen mechanické, a umožňují tak zobrazit jen omezené množství údajů.Instalace 42 dopravních značek i s doprovodnými úpravami stála přes 54 milionů korun. Ačkoliv experti kritizují, že značky měly být digitální, ministr dopravy Martin Kupka (ODS) tvrdí, že takové řešení by stálo desetkrát tolik. Připojte se ještě dnes a získejte:",
+    "createdDate": "2025-09-07T13:00:00+02:00",
+    "nextLinks": [
+      "https://www.idnes.cz/zpravy/zahranicni/vojenska-prehlidka-cina-si-tin-pching-kim-cong-un-vladimir-putin-robert-fico.A250903_042130_zahranicni_iluj",
+      "https://www.idnes.cz/zpravy/zahranicni/portugalsko-lisabon-lanovka-nehoda-turiste-zraneni.A250903_195409_zahranicni_dtt",
+      "https://www.idnes.cz/volby/andrej-babis-hnuti-ano-kampan-dobra.A250901_173834_ostrava-zpravy_hovo",
+      "https://www.idnes.cz/zpravy/zahranicni/lisabon-lanovka-gloria-nehoda-udrzba.A250904_101823_zahranicni_jhr",
+      "https://www.idnes.cz/praha/zpravy/pad-letadlo-letnany-dva-mrtvi-policie.A250907_141908_praha-zpravy_mav",
+      "https://www.idnes.cz/volby/emisni-povolenky-ets-2-anketa-volby-politici.A250906_869204_domaci_hovo",
+      "https://www.idnes.cz/zpravy/domaci/videa-tydne-tragedie-v-lisabonu-zbity-babis-a-rvacka-o-zmrzlinu.A250907_150756_domaci_vrja",
+      "https://www.idnes.cz/ceske-budejovice/zpravy/tabor-zeleznice-nehoda-koridor.A250907_132318_budejovice-zpravy_tbr",
+      "https://www.idnes.cz/liberec/zpravy/vselibice-recese-triatlon-zavod-pivo.A250907_125208_liberec-zpravy_mav",
+      "https://www.idnes.cz/plzen/zpravy/vybuch-gril-susice-zabava-popaleniny-nemocnice-pacienti.A250907_135100_plzen-zpravy_mav",
+      "https://www.idnes.cz/praha/zpravy/formule-dalnice-d4-policie.A250907_093448_praha-zpravy_mav",
+      "https://www.idnes.cz/zpravy/domaci/dalnice-150-km-h-mechanicke-digitalni-znaceni-naklady.A250902_183516_domaci_vals",
+      "https://www.idnes.cz/volby/volby-snemovna-predvolebni-pruzkum-stem-ano-spolu-motoriste.A250907_105432_volby_hovo",
+      "https://www.idnes.cz/zpravy/domaci/stanjura-schillerova-debata-rozpocet-doprava-finance-evropske-fondy.A250907_112430_domaci_hovo",
+      "https://www.idnes.cz/zpravy/zahranicni/japonsko-premier-rezignace.A250907_112738_zahranicni_tbr",
+      "https://www.idnes.cz/zpravy/zahranicni/papez-lev-influencer-vatikan-svetec.A250907_105410_zahranicni_fred"
+    ],
+    "url": "https://www.idnes.cz/zpravy/domaci/dalnice-150-km-h-mechanicke-digitalni-znaceni-naklady.A250902_183516_domaci_vals?zdroj=sph_hp"
+  },
+  {
+    "id": "2cdbabdc-3ca5-46d0-adfc-e8c0688e5d4e",
+    "headline": "Děda byl frajer, pokoří ho potomci? Na prastaré motorce pojedou napříč Evropou",
+    "category": "auto",
+    "num_posts": 2,
+    "num_imgs": 28,
+    "content": "Vnuk a pravnuk Augustina Šulce se vydají v září na cestu z Londýna do Prahy, aby zopakovali jeho více než stoletý mimořádný výkon. Připomenou jízdu, kterou Augustin Šulc v roce 1925 absolvoval na trati dlouhé zhruba 1 400 kilometrů za 82 hodin, což bylo na tu dobu nezvykle náročné.Vyrazí na motocyklu BSA 770 se sidecarem z roku 1928 z Londýna s cílem dorazit do Prahy za podobný čas. O akci informoval vnuk Vladimír Šulc. Augustin Šulc byl český průkopník motocyklových dálkových jízd. Patřil k firmě Bratři Šulcové, která zastupovala značku BSA v Československu. V roce 1925 v rámci reklamy na motocykly BSA zorganizoval podruhé extrémní cestu z Londýna do Prahy. Chtěl ukázat, co všechno motocykly, které prodává, zvládnou. Absolvoval svou jízdu v zimě, zvláště náročnou kvůli sněhovým závějím a průjezdu napříč Evropou. Na tehdejší dobu byla délka trasy i rychlost, za kterou ji absolvoval, považována za mimořádnou. Vnuk a pravnuk Augustina Šulce zopakují jeho rekordní jízdu z Londýna do Prahy za 82 hodin na motocyklu BSA 770 se sidecarem z roku 1928. „Pro mě je to v podstatě pocta dědovi. Zároveň si se synem chceme vyzkoušet, jestli to dokážeme také, nebo jestli byl děda větší frajer než my dneska,“ řekl v rozhovoru Vladimír Šulc. Vladimír a Daniel Šulcovi vyrazí na cestu v sobotu 13. září, svůj dojezd plánují na úterý 16. září před budovu Autoklubu České republiky v Opletalově ulici, kde končil i původní rekord Augustina Šulce. Plány na zopakování cesty začaly podle Šulce už v roce 2021, původně přesně sto let po první dědečkově jízdě. Kvůli poruše motoru se však projekt posunul. Stroj musel projít generální opravou a následně dvouletým zajížděním. Jako zkoušku podnikli letos v červenci cestu dlouhou 540 kilometrů na veteránské setkání, kterou zvládli bez problémů. Šulcovi pojedou podle původní trasy z roku 1922 přes Calais a Ostende. Podle Vladimíra Šulce se cestovatelé připravují spíše prakticky než systematickým tréninkem. „Každých sto kilometrů budeme zastavovat kvůli tankování a odpočinku. Trochu jsme se obávali vjezdu do Londýna kvůli ekologickým omezením, ale zjistili jsme, že na veterány se nevztahují,“ řekl. Motocykl má průměrnou rychlost 40 až 50 kilometrů za hodinu a spotřebu kolem devíti litrů na sto kilometrů. Harmonogram cesty počítá s tím, že první část trati absolvují Šulcovi nepřetržitě za zhruba 30 hodin, následně si odpočinou a vyrazí dál. Maximální rychlost stroje je 80 kilometrů za hodinu, kvůli technickému stavu i bezpečnosti ale pojedou pomaleji. Největší komplikace podle Vladimíra Šulce mohou přinést drobné technické závady.",
+    "createdDate": "2025-09-07T00:00:00+02:00",
+    "nextLinks": [
+      "https://www.idnes.cz/auto/zpravodajstvi/kaban-designer-roewe-m7-dmh-prvni-cinske-auto.A250903_082337_automoto_lobl",
+      "https://www.idnes.cz/auto/zpravodajstvi/cinska-luxusni-auta-byd-yangwang-huawei-xiaomi-hongqi-denza.A250821_152250_automoto_lobl",
+      "https://www.idnes.cz/auto/zpravodajstvi/podcast-v-aute-rozhovor-design-vojtech-stransky.A250828_171524_automoto_fdv",
+      "https://www.idnes.cz/auto/motorky/bsa-augustin-sulc-dalkova-jizda-motorka-motocykl.A250902_145817_motorky_fdv",
+      "https://www.idnes.cz/praha/zpravy/traktory-mistrovstvi-sveta-orba-horomerice-soutez-stredocesky-kraj-zavod.A250905_140001_praha-zpravy_Ichuc",
+      "https://www.idnes.cz/auto/zpravodajstvi/iaa-mnichov-autosalon-veletrh-automobilky-cina.A250904_135040_automoto_fdv",
+      "https://www.idnes.cz/auto/zpravodajstvi/nissan-gt-r-r35-godzilla-konec-vyroby-sportovni-kupe.A250904_211111_automoto_lobl",
+      "https://www.idnes.cz/auto/zpravodajstvi/insid-inspekce-silnicni-dopravy-mobilni-stk.A250806_082112_automoto_mom",
+      "https://www.idnes.cz/auto/zpravodajstvi/rozhovor-toyota-matthew-harrison.A250903_123001_automoto_fdv",
+      "https://www.idnes.cz/auto/zpravodajstvi/kaban-designer-roewe-m7-dmh-prvni-cinske-auto.A250903_082337_automoto_lobl",
+      "https://www.idnes.cz/auto/zpravodajstvi/renault-dacia-adtova-provost.A250902_102245_automoto_fdv",
+      "https://www.idnes.cz/auto/zpravodajstvi/mnichov-ozije-svetovymi-znackami-autosalon-ukaze-auta-i-nove-technologie.A250903_112930_automoto_wall"
+    ],
+    "url": "https://www.idnes.cz/auto/motorky/bsa-augustin-sulc-dalkova-jizda-motorka-motocykl.A250902_145817_motorky_fdv"
+  },
+        ];
+
+        // Function to format the date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('cs-CZ', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Function to render articles
+        function renderArticles(articles) {
+            const container = document.getElementById('articles-container');
+            
+            if (!articles || articles.length === 0) {
+                container.innerHTML = '<div class="no-articles">No articles to display</div>';
+                return;
+            }
+
+            container.innerHTML = articles.map(article => `
+                <div class="article-card">
+                    <div class="article-header">
+                        <h2 class="article-headline">${article.headline}</h2>
+                    </div>
+                    
+                    <div class="article-meta">
+                        <span class="meta-badge category-badge">📂 ${article.category}</span>
+                        <span class="meta-badge stats-badge">💬 ${article.num_posts} komentářů</span>
+                        <span class="meta-badge stats-badge">🖼️ ${article.num_imgs} obrázků</span>
+                        <span class="meta-badge date-badge">📅 ${formatDate(article.createdDate)}</span>
+                    </div>
+                    
+                    <div class="article-content">
+                        ${article.content}
+                    </div>
+                    </div>
+            `).join('');
+        }
+
+        // Render articles on page load
+        renderArticles(articlesData);
+    </script>
+</body>
+</html>
